@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diving club database · Ilan Gavoille</title>
+  <meta name="description" content="Relational database of a scuba diving club, from requirements to SQL queries: first-semester project at IUT Montpellier-Sète.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Ilan Gavoille</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../#about">About</a>
+        <a href="../#projects" aria-current="page">Projects</a>
+        <a href="../#skills">Skills</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <article>
+      <header class="project-hero">
+        <a class="back" href="../#projects">← All projects</a>
+        <h1>Diving club database</h1>
+        <p class="lead muted">From a club's requirements to an entity-relationship model, a constrained SQL schema and safety-check queries.</p>
+        <ul class="summary">
+          <li><span>Context</span>SAÉ S1.04, semester 1</li>
+          <li><span>Date</span>Autumn 2025</li>
+          <li><span>Team</span>4 students</li>
+          <li><span>Stack</span>Oracle SQL, Looping</li>
+        </ul>
+      </header>
+
+      <section>
+        <h2>The brief</h2>
+        <p>A scuba diving club needed a database for its members (licence, medical certificate, diving and instructor levels), training courses and the skills they validate, outings (boat, site, date), dive groups with their planned and actual depth and duration, and the equipment it lends. We had to gather the requirements, design the model, implement it and answer the club's questions in SQL.</p>
+      </section>
+
+      <section>
+        <h2>The model</h2>
+        <figure>
+          <img src="../assets/img/diving-er-model.png" alt="Entity-relationship model with members, levels, prerogatives, skills, outings, dive groups, boats, dive sites, equipment, brands and fees" loading="lazy" width="2043" height="1466">
+          <figcaption>Entity-relationship model (Looping).</figcaption>
+        </figure>
+        <ul>
+          <li>A level (N1–N4, instructor levels E1–E4) grants prerogatives for autonomous and supervised diving, each with a maximum depth, which the safety checks rely on.</li>
+          <li>A member has at most one current level, one instructor level and one level in preparation, stored as three separate relationships.</li>
+          <li>Loans keep their dates, so the history stays available and overlapping loans can be detected.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Results</h2>
+        <ul>
+          <li>A creation script with primary keys, foreign keys and <code>CHECK</code> constraints, and a fictional data set.</li>
+          <li>17 queries, including safety checks: groups planned deeper than their divers are allowed to go, supervised divers without a guide, outings with more divers than seats on the boat.</li>
+        </ul>
+        <p>Scripts and model: <a href="https://github.com/IlanGav/diving-club-database">github.com/IlanGav/diving-club-database</a></p>
+      </section>
+
+      <section>
+        <h2>My contribution</h2>
+        <p>We designed the model together, then shared the writing of the creation script, the test data and the queries.</p>
+      </section>
+
+      <section>
+        <h2>Skills developed</h2>
+        <ul>
+          <li><strong>Managing data</strong>: turning a client's description into entities, relationships and cardinalities; moving to a relational schema with integrity constraints.</li>
+          <li><strong>SQL</strong>: joins, subqueries, set operators (<code>MINUS</code>), grouping and correlated subqueries.</li>
+          <li><strong>Project work</strong>: gathering requirements and justifying modelling choices to the client.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Ilan Gavoille · <a href="../#contact">Contact</a></div>
+  </footer>
+</body>
+</html>

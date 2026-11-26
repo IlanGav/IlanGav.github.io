@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dominion: Seaside in Java · Ilan Gavoille</title>
+  <meta name="description" content="The rules of the Dominion card game and its Seaside expansion in object-oriented Java, tested with JUnit: second-semester project at IUT Montpellier-Sète.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Ilan Gavoille</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../#about">About</a>
+        <a href="../#projects" aria-current="page">Projects</a>
+        <a href="../#skills">Skills</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <article>
+      <header class="project-hero">
+        <a class="back" href="../#projects">← All projects</a>
+        <h1>Dominion: Seaside in Java</h1>
+        <p class="lead muted">The rules of a deck-building card game and 35 expansion cards, modelled with classes and checked by a test suite.</p>
+        <ul class="summary">
+          <li><span>Context</span>SAÉ S2.01, semester 2</li>
+          <li><span>Date</span>March – April 2026</li>
+          <li><span>Team</span>2 students</li>
+          <li><span>Stack</span>Java 21, Maven, JUnit 6, Git</li>
+        </ul>
+      </header>
+
+      <section>
+        <h2>The brief</h2>
+        <p>Implement the card game <em>Dominion</em> with its <em>Seaside</em> expansion in Java. The teaching team provided the class outlines, a JUnit test suite (plus hidden tests used for grading) and a bridge to a browser interface; the game logic was ours to write. Marks were individualised from each member's contribution, measured through the Git history.</p>
+      </section>
+
+      <section>
+        <h2>How it works</h2>
+        <p>A <code>Game</code> holds 2 to 4 <code>Player</code>s and the supply piles. Each player has a draw pile, a hand, a discard pile, cards in play and duration cards. Every card is a subclass of <code>Card</code> that overrides <code>play(Player)</code>; duration cards also act at the start of the next turn. All decisions go through a single <code>choose(...)</code> method, so the same game runs in the terminal or behind the graphical interface.</p>
+        <figure>
+          <img src="../assets/img/dominion-class-diagram.png" alt="Class diagram: Game, Player, SupplyPile and the abstract Card class with its subclasses" loading="lazy" width="1561" height="1221">
+          <figcaption>Class diagram provided with the brief, which we extended with the card hierarchy.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>My contribution</h2>
+        <ul>
+          <li>Most of the <code>Player</code> class: drawing, playing and discarding cards, and the turn sequence (action, buy, clean-up).</li>
+          <li>Part of the <code>Game</code> class.</li>
+          <li>About twenty <em>Seaside</em> cards written or fixed, including <em>Blockade</em>, <em>Sailor</em>, <em>Treasure Map</em>, <em>Smugglers</em>, <em>Tide Pools</em>, <em>Tactician</em>, <em>Sea Hag</em> and <em>Pirate</em>.</li>
+        </ul>
+        <p>I made 62 of the team's 106 commits.</p>
+      </section>
+
+      <section>
+        <h2>Results</h2>
+        <ul>
+          <li>73 of the 85 provided tests pass: all game and player tests, and 50 of the 62 card tests.</li>
+          <li>Five cards were left incomplete at the deadline (<em>Ambassador</em>, <em>Embargo</em>, <em>Navigator</em>, <em>Pirate Ship</em>, <em>Treasury</em>), as well as one attack/defence interaction.</li>
+        </ul>
+        <p>Source code: <a href="https://github.com/IlanGav/dominion-seaside">github.com/IlanGav/dominion-seaside</a></p>
+      </section>
+
+      <section>
+        <h2>Skills developed</h2>
+        <ul>
+          <li><strong>Object-oriented design</strong>: inheritance and polymorphism to model about forty cards without long conditional chains.</li>
+          <li><strong>Quality</strong>: using a test suite as the specification and reading failing tests to understand a rule.</li>
+          <li><strong>Teamwork</strong>: sharing a Git repository, splitting work by class and by card, reviewing each other's fixes.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Ilan Gavoille · <a href="../#contact">Contact</a></div>
+  </footer>
+</body>
+</html>

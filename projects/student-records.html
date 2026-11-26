@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student records database · Ilan Gavoille</title>
+  <meta name="description" content="CSV exports migrated into a normalised Oracle database with reporting views: second-semester project at IUT Montpellier-Sète.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Ilan Gavoille</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../#about">About</a>
+        <a href="../#projects" aria-current="page">Projects</a>
+        <a href="../#skills">Skills</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <article>
+      <header class="project-hero">
+        <a class="back" href="../#projects">← All projects</a>
+        <h1>Student records database</h1>
+        <p class="lead muted">Messy CSV exports turned into a normalised Oracle database, then SQL views for statistics and management reporting.</p>
+        <ul class="summary">
+          <li><span>Context</span>SAÉ S2.04, semester 2</li>
+          <li><span>Date</span>April 2026</li>
+          <li><span>Team</span>4 students</li>
+          <li><span>Stack</span>Oracle SQL, SQL Developer, Looping</li>
+        </ul>
+      </header>
+
+      <section>
+        <h2>The brief</h2>
+        <p>The department provided eight CSV exports of its student records (students, teachers, groups, courses, enrolments, marks, absences) with redundant and inconsistent data. We had to design a clean schema, migrate the data, check its quality, and answer questions from the statistics and management courses with SQL.</p>
+      </section>
+
+      <section>
+        <h2>What we built</h2>
+        <figure>
+          <img src="../assets/img/student-records-er-model.png" alt="Entity-relationship model centred on students, courses, semesters, evaluations and absences" loading="lazy" width="1634" height="974">
+          <figcaption>Entity-relationship model: 38 tables once translated into a relational schema.</figcaption>
+        </figure>
+        <ol>
+          <li><strong>Model</strong>: students and their admissions, addresses and cities, semesters, teaching units and modules with coefficients, courses, evaluations, marks, absences, users and roles.</li>
+          <li><strong>Migration</strong>: CSV files loaded into staging tables, then <code>INSERT ... SELECT DISTINCT</code> statements fill the normalised tables, generating keys where the export had none.</li>
+          <li><strong>Reporting</strong>: layered views, from marks to module averages, to semester averages weighted by coefficients, to rankings with <code>RANK() OVER (PARTITION BY ...)</code>; recruitment profiles, absence summaries, pass rates per module and per year group.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Results</h2>
+        <ul>
+          <li>The whole data set migrated into the new schema with its constraints.</li>
+          <li>A data-quality check revealed negative marks used as placeholders; a view filters them out before any average is computed.</li>
+          <li>The views fed our statistics report and our management report.</li>
+        </ul>
+        <p>Scripts and model: <a href="https://github.com/IlanGav/student-records-database">github.com/IlanGav/student-records-database</a> (the course's data set is not published).</p>
+      </section>
+
+      <section>
+        <h2>My contribution</h2>
+        <p>We built the model together, then shared the migration script and the reporting views.</p>
+      </section>
+
+      <section>
+        <h2>Skills developed</h2>
+        <ul>
+          <li><strong>Managing data</strong>: normalising heterogeneous data and keeping a migration repeatable.</li>
+          <li><strong>Restitution</strong>: organising results through views for other courses (statistics, management).</li>
+          <li><strong>Data quality</strong>: checking data before trusting results.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Ilan Gavoille · <a href="../#contact">Contact</a></div>
+  </footer>
+</body>
+</html>
