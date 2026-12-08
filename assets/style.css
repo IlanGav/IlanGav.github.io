@@ -281,6 +281,8 @@ section[id] { scroll-margin-top: 6rem; }
 .topbar nav { display: flex; gap: 2rem; flex-wrap: wrap; }
 .topbar nav a { color: var(--muted); font-weight: 700; font-size: 1.4rem; }
 .topbar nav a:hover { color: var(--primary); }
+.topbar nav a.lang-switch { color: var(--primary); border: 2px solid var(--primary); border-radius: 0.4rem; padding: 0 0.6rem; line-height: 2.2rem; }
+.topbar nav a.lang-switch:hover { background: var(--primary); color: #fff; }
 
 .project-banner {
   background-image: var(--gradient);

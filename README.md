@@ -9,9 +9,10 @@ The design is adapted from [Simplefolio](https://github.com/cobiwave/simplefolio
 ```
 index.html               Hero, about, projects, skills and contact
 projects/*.html          One page per project: brief, contribution, results, skills
+fr/                      French version (same structure; FR/EN switch in the top bar)
 assets/style.css         Styles (Simplefolio design rewritten as plain CSS)
 assets/main.js           Scroll-reveal and tilt animations (off when "reduce motion" is set)
-assets/img/              Diagrams and screenshots
+assets/img/              Diagrams and screenshots (*-fr.svg: French labels)
 assets/*.pdf             CV
 THIRD_PARTY_NOTICES.md   Licences and credits
 ```
