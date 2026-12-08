@@ -1,4 +1,8 @@
 <!doctype html>
+<!--
+  Design adapted from Simplefolio by Jacobo Martínez (MIT License):
+  https://github.com/cobiwave/simplefolio - see THIRD_PARTY_NOTICES.md
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -6,43 +10,52 @@
   <title>Cerelios: secure e-voting · Ilan Gavoille</title>
   <meta name="description" content="Client–server e-voting application in Java with homomorphic encryption and TLS, built in Scrum: third-semester team project at IUT Montpellier-Sète, in progress.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap">
   <link rel="stylesheet" href="../assets/style.css">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) document.documentElement.classList.add("js-reveal");</script>
+  <script defer src="../assets/main.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap">
+  <div id="top"></div>
+  <header class="topbar">
+    <div class="container">
       <a class="brand" href="../">Ilan Gavoille</a>
-      <nav class="nav" aria-label="Main">
+      <nav aria-label="Main">
         <a href="../#about">About</a>
-        <a href="../#projects" aria-current="page">Projects</a>
+        <a href="../#projects">Projects</a>
         <a href="../#skills">Skills</a>
         <a href="../#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main id="main" class="wrap">
+  <main id="main">
     <article>
-      <header class="project-hero">
-        <a class="back" href="../#projects">← All projects</a>
-        <p><span class="badge">In progress</span></p>
-        <h1>Cerelios: secure e-voting</h1>
-        <p class="lead muted">A client–server voting application where ballots stay encrypted from the voter's machine to the final count.</p>
-        <ul class="summary">
+      <header class="project-banner">
+        <div class="container">
+        <a class="back" data-reveal="left" data-delay="200" href="../#projects">← All projects</a>
+        <p data-reveal="left" data-delay="300"><span class="badge">In progress</span></p>
+        <h1 data-reveal="left" data-delay="400">Cerelios: secure e-voting</h1>
+        <p class="lead" data-reveal="left" data-delay="600">A client–server voting application where ballots stay encrypted from the voter's machine to the final count.</p>
+        <ul class="summary" data-reveal="bottom" data-delay="800">
           <li><span>Context</span>SAÉ S3.B.01, semester 3</li>
           <li><span>Date</span>September 2026 – ongoing</li>
           <li><span>Team</span>Scrum team of 4 students</li>
           <li><span>Stack</span>Java 21, Maven, Protocol Buffers, SQLite, GitLab CI</li>
         </ul>
+        </div>
       </header>
+      <div class="project-body">
 
-      <section>
+      <section data-reveal="bottom">
         <h2>The brief</h2>
         <p>Build an electronic voting system for a referendum that keeps each vote secret while letting anyone check the result, and demonstrate the attacks it must resist. The project runs in Scrum, with user stories, sprint reviews and merge requests reviewed by teammates.</p>
       </section>
 
-      <section>
+      <section data-reveal="bottom">
         <h2>Architecture</h2>
         <ul>
           <li><strong>Crypto</strong>: homomorphic ElGamal encryption. Encrypted ballots are combined without being decrypted, so only the total is ever revealed.</li>
@@ -54,7 +67,7 @@
         </ul>
       </section>
 
-      <section>
+      <section data-reveal="bottom">
         <h2>Sprint 3: building security step by step</h2>
         <p>After the second review, the client asked us to go back to a simpler version of the system, with a single teller and no cryptographic proofs, and to add security one identified problem at a time. During this sprint the team:</p>
         <ul>
@@ -65,7 +78,7 @@
         <p>The client will choose the countermeasures for sprint 4 from these demonstrations.</p>
       </section>
 
-      <section>
+      <section data-reveal="bottom">
         <h2>My contribution</h2>
         <h3>Sprints 1 and 2</h3>
         <ul>
@@ -84,7 +97,7 @@
         </ul>
       </section>
 
-      <section>
+      <section data-reveal="bottom">
         <h2>Skills developed</h2>
         <ul>
           <li><strong>Communicating applications</strong>: designing a client–server protocol and making the server safe under concurrent load.</li>
@@ -93,11 +106,38 @@
         </ul>
         <p class="muted">The code will be published once the project is finished.</p>
       </section>
+      </div>
     </article>
+    <section class="next-cta">
+      <div class="container" data-reveal="bottom">
+        <p>Interested in this project or in an internship?</p>
+        <div class="btn-row" style="justify-content:center">
+          <a class="cta-btn cta-btn--hero" href="../#contact">Get in touch</a>
+          <a class="cta-btn cta-btn--link text-color-main" href="../#projects">All projects</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">© 2026 Ilan Gavoille · <a href="../#contact">Contact</a></div>
+  <footer class="footer">
+    <div class="container">
+      <a class="back-to-top" href="#top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5l8 8-1.9 1.9-6.1-6.1-6.1 6.1L4 15.5z"/></svg>
+      </a>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/ilan-gavoille" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="https://github.com/IlanGav" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+        <a href="mailto:ilan.gavoille@etu.umontpellier.fr" aria-label="E-mail">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.4l10 6.25L22 6.4V6H2zm20 2.75-9.47 5.92a1 1 0 0 1-1.06 0L2 8.75V18h20V8.75z"/></svg>
+        </a>
+      </div>
+      <hr>
+      <p class="footer__text">© 2026 Ilan Gavoille · Design based on <a href="https://github.com/cobiwave/simplefolio">Simplefolio</a> by <a href="https://github.com/cobiwave">Jacobo Martínez</a>, MIT License · <a href="https://github.com/IlanGav/IlanGav.github.io/blob/main/THIRD_PARTY_NOTICES.md">Credits</a></p>
+    </div>
   </footer>
 </body>
 </html>
