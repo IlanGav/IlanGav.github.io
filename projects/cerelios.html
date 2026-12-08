@@ -32,8 +32,8 @@
         <ul class="summary">
           <li><span>Context</span>SAÉ S3.B.01, semester 3</li>
           <li><span>Date</span>September 2026 – ongoing</li>
-          <li><span>Team</span>Scrum team of students</li>
-          <li><span>Stack</span>Java 21, Maven, Protocol Buffers, GitLab CI</li>
+          <li><span>Team</span>Scrum team of 4 students</li>
+          <li><span>Stack</span>Java 21, Maven, Protocol Buffers, SQLite, GitLab CI</li>
         </ul>
       </header>
 
@@ -49,17 +49,38 @@
           <li><strong>Ballot box</strong> (server): collects ballots, aggregates them, closes the vote and publishes the result.</li>
           <li><strong>Voter</strong> and <strong>teller</strong> clients: casting a vote; generating the key and decrypting the result.</li>
           <li><strong>Protocol</strong>: messages described in Protocol Buffers and exchanged over sockets.</li>
-          <li><strong>Attacks</strong>: one demonstration per attack (for example network eavesdropping) with its countermeasure.</li>
+          <li><strong>Accounts</strong>: employees stored in a SQLite database that keeps only a salted PBKDF2 hash of each password, never the password itself.</li>
+          <li><strong>Attacks</strong>: one class and one test per attack, run against the application to prove it succeeds before a countermeasure is chosen.</li>
         </ul>
       </section>
 
       <section>
-        <h2>My contribution so far</h2>
+        <h2>Sprint 3: building security step by step</h2>
+        <p>After the second review, the client asked us to go back to a simpler version of the system, with a single teller and no cryptographic proofs, and to add security one identified problem at a time. During this sprint the team:</p>
+        <ul>
+          <li>demonstrated the attacks that succeed on that base version: a rigged ballot worth 50 votes, a copied or replayed ballot, a ballot box that gets a single ballot decrypted, and a dishonest teller publishing a false result;</li>
+          <li>replaced the plain-text accounts file with real employee accounts and passwords sent by email;</li>
+          <li>kept the teller's secret key on their own machine, encrypted with a key derived from their password (AES-256-GCM).</li>
+        </ul>
+        <p>The client will choose the countermeasures for sprint 4 from these demonstrations.</p>
+      </section>
+
+      <section>
+        <h2>My contribution</h2>
+        <h3>Sprints 1 and 2</h3>
         <ul>
           <li>The socket communication layer: an abstract server class that handles each client in its own <strong>virtual thread</strong>, and tests for simultaneous connections.</li>
           <li><strong>TLS 1.3</strong> encryption of every exchange with the ballot box.</li>
           <li>Ballot box features: rejecting late votes with a clear message, publishing the result and sending it to voters.</li>
           <li>Concurrency tests that send ballots in parallel with a <code>CyclicBarrier</code>.</li>
+        </ul>
+        <h3>Sprint 3</h3>
+        <ul>
+          <li><strong>Back to the base version</strong>: simplifying the application to a single teller without proofs, as the client requested, so the attacks could be shown on a clear starting point.</li>
+          <li><strong>Employee enrolment</strong>: the administrator registers an employee with their ID, email address and roles, without ever seeing their password. Accounts move from a plain-text file to a SQLite database that stores only a salt and a PBKDF2 hash.</li>
+          <li><strong>Passwords sent by email</strong>: the ballot box draws a random password with <code>SecureRandom</code> (90 bits of entropy) and emails it once; a new request immediately cancels the old one. We compared this choice with one-time codes, threat by threat, to justify it to the client.</li>
+          <li><strong>Result not available yet</strong>: voters are told clearly when the result has not been published, so they know to come back later.</li>
+          <li><strong>Documentation</strong>: how certificates are created and distributed, and a README explaining what the application does and why, so every team member can explain it in review.</li>
         </ul>
       </section>
 
@@ -67,7 +88,7 @@
         <h2>Skills developed</h2>
         <ul>
           <li><strong>Communicating applications</strong>: designing a client–server protocol and making the server safe under concurrent load.</li>
-          <li><strong>Security</strong>: protecting data in transit with TLS, understanding attacks to build the right countermeasures.</li>
+          <li><strong>Security</strong>: protecting data in transit with TLS, storing passwords safely (salted PBKDF2 hashes, random secrets), and understanding attacks before building countermeasures.</li>
           <li><strong>Teamwork</strong>: Scrum ceremonies, branch-per-story workflow, code reviews, CI that blocks broken merges.</li>
         </ul>
         <p class="muted">The code will be published once the project is finished.</p>
