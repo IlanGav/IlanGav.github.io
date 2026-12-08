@@ -74,6 +74,10 @@
           <li>A data-quality check revealed negative marks used as placeholders; a view filters them out before any average is computed.</li>
           <li>The views fed our statistics report and our management report.</li>
         </ul>
+        <figure>
+          <img src="../assets/img/student-queries.png" alt="SQL views: NotesEvaluations filters out negative marks, MoyenneSemestres computes the weighted semester average, ClassementEtudiants ranks students with RANK() OVER (PARTITION BY idSemestre)" width="1600" height="1000" loading="lazy">
+          <figcaption>Three of the layered views: valid marks, weighted semester averages, and the ranking per semester.</figcaption>
+        </figure>
         <p>Scripts and model: <a href="https://github.com/IlanGav/student-records-database">github.com/IlanGav/student-records-database</a> (the course's data set is not published).</p>
       </section>
 
