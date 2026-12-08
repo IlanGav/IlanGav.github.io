@@ -121,8 +121,9 @@ section { padding: 5rem 0; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 1.6rem; align-items: center; }
 
 /* ---------- Hero ---------- */
+section[id] { scroll-margin-top: 6rem; }
 #hero {
-  min-height: 100vh;
+  min-height: calc(100vh - 6rem);
   display: flex;
   align-items: center;
   padding: 0 5.6rem;
