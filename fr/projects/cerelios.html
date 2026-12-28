@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap">
-  <link rel="stylesheet" href="../../assets/style.css?v=5">
+  <link rel="stylesheet" href="../../assets/style.css?v=6">
   <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) document.documentElement.classList.add("js-reveal");</script>
   <script defer src="../../assets/main.js?v=3"></script>
 </head>
@@ -86,6 +86,31 @@
           <li><strong>Résultat pas encore disponible</strong> : l'électeur est clairement prévenu quand le résultat n'est pas encore publié, pour savoir quand revenir.</li>
           <li><strong>Documentation</strong> : la création et la distribution des certificats, et un README qui explique ce que fait l'application et pourquoi, pour que chaque membre de l'équipe sache la présenter en revue.</li>
         </ul>
+      </section>
+
+      <section data-reveal="bottom" id="trace-tls">
+        <h2>Trace : sécuriser les échanges réseau avec TLS 1.3</h2>
+        <ul>
+          <li><strong>Problème</strong> : les identifiants, les mots de passe et les bulletins circulaient en clair entre les clients et l'urne. Toute personne sur le réseau pouvait les lire.</li>
+          <li><strong>Réalisation</strong> : j'ai mis en place TLS 1.3 entre les clients et le serveur, avec vérification du certificat et du nom d'hôte. Un faux serveur est refusé.</li>
+          <li><strong>Preuve</strong> : un test automatisé simule un attaquant qui intercepte les échanges. Il ne retrouve ni identifiant, ni mot de passe, ni bulletin. Un test témoin montre que la même recherche les retrouve sans TLS. J'ai capturé les échanges avec Wireshark pour montrer la différence à l'équipe.</li>
+          <li><strong>Limite et recul</strong> : le certificat est auto-signé, distribué à la main et valable un an. En entreprise, j'utiliserais une autorité de certification interne. J'en retiens qu'un échange chiffré ne protège que si l'on vérifie à qui l'on parle.</li>
+        </ul>
+        <pre class="code"><code>parametres.setProtocols(Tls.PROTOCOLES);                 // TLS 1.3 uniquement
+parametres.setEndpointIdentificationAlgorithm("HTTPS");  // vérifie le nom du serveur
+socket.setSSLParameters(parametres);
+socket.startHandshake();</code></pre>
+        <div class="figs">
+          <figure>
+            <img src="../../assets/img/cerelios-wireshark-plain.png" alt="Capture Wireshark d'un échange entre un client et le serveur Cerelios sans TLS : l'identifiant et le mot de passe apparaissent en clair." width="520" height="270" loading="lazy">
+            <figcaption>Sans TLS : le mot de passe est lisible.</figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/img/cerelios-wireshark-tls.png" alt="Capture Wireshark du même type d'échange avec TLS 1.3 : le contenu du flux n'est qu'une suite de caractères illisibles." width="520" height="270" loading="lazy">
+            <figcaption>Avec TLS 1.3 : l'échange est illisible.</figcaption>
+          </figure>
+        </div>
+        <p><strong>Compétences mobilisées</strong> : chiffrement des échanges avec TLS 1.3 · authentification du serveur (certificat et nom d'hôte) · tests de sécurité automatisés avec test témoin · analyse de trafic réseau avec Wireshark.</p>
       </section>
 
       <section data-reveal="bottom">
