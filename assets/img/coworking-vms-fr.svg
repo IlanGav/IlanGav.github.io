@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="t d">
   <title id="t">Environnement de test dans VirtualBox</title>
-  <desc id="d">Un hôte VirtualBox fait tourner deux machines virtuelles Ubuntu sur un réseau privé : l'une avec Apache et PHP qui sert le site web, l'autre avec MySQL et la base du matériel. Le serveur web interroge la base, et DBeaver s'y connecte à distance.</desc>
+  <desc id="d">Un hôte VirtualBox fait tourner deux machines virtuelles Ubuntu sur un réseau privé : l'une avec Apache et PHP qui sert le site web, l'autre avec MySQL et la base de test. Le serveur web interroge la base, et DBeaver s'y connecte à distance.</desc>
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#02aab0"/>
@@ -21,7 +21,7 @@
 
     <!-- Private network -->
     <rect x="160" y="760" width="1280" height="56" rx="28" fill="url(#g)"/>
-    <text x="800" y="798" fill="#ffffff" font-size="28" font-weight="700">Réseau privé 192.168.56.0/24</text>
+    <text x="800" y="798" fill="#ffffff" font-size="28" font-weight="700">Réseau privé hôte 192.168.56.0/24</text>
 
     <!-- VM 1: web -->
     <g>
@@ -36,7 +36,7 @@
       <rect x="470" y="440" width="180" height="64" rx="32" fill="#272341"/>
       <text x="560" y="482" fill="#ffffff" font-size="28" font-weight="700">PHP</text>
       <text x="450" y="580" fill="#6b6880" font-size="26">sert le site web</text>
-      <text x="450" y="618" fill="#6b6880" font-size="26">HTTP 80 · HTTPS 443</text>
+      <text x="450" y="618" fill="#6b6880" font-size="26">192.168.56.101 · HTTP 80</text>
     </g>
 
     <!-- VM 2: database -->
@@ -49,8 +49,8 @@
       <text x="1150" y="400" fill="#017b80" font-size="48" font-weight="700">Serveur BDD</text>
       <rect x="1060" y="440" width="180" height="64" rx="32" fill="#272341"/>
       <text x="1150" y="482" fill="#ffffff" font-size="28" font-weight="700">MySQL</text>
-      <text x="1150" y="580" fill="#6b6880" font-size="26">base du matériel</text>
-      <text x="1150" y="618" fill="#6b6880" font-size="26">192.168.56.103 · port 3306</text>
+      <text x="1150" y="580" fill="#6b6880" font-size="26">base de test</text>
+      <text x="1150" y="618" fill="#6b6880" font-size="26">192.168.56.102 · port 3306</text>
     </g>
 
     <!-- Web -> DB -->

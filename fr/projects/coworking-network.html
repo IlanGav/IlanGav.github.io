@@ -107,9 +107,9 @@
 
       <section data-reveal="bottom">
         <h2>Mise en œuvre</h2>
-        <p>Nous avons ensuite construit une version réduite de la zone serveurs avec VirtualBox : des machines virtuelles Ubuntu sur un réseau privé, l'une avec Apache et PHP, l'autre avec MySQL et la base de données du matériel de l'espace. Chaque service a été testé depuis une autre machine.</p>
+        <p>Nous avons ensuite construit une version réduite de la zone serveurs avec VirtualBox : des machines virtuelles Ubuntu sur un réseau privé hôte, l'une avec Apache et PHP, l'autre avec MySQL et une base de test. Chaque service a été testé depuis une autre machine.</p>
         <figure>
-          <img src="../../assets/img/coworking-vms-fr.svg" alt="Hôte VirtualBox faisant tourner deux machines virtuelles Ubuntu sur un réseau privé : Apache et PHP sur l'une, MySQL et la base du matériel sur l'autre" width="1600" height="1000" loading="lazy">
+          <img src="../../assets/img/coworking-vms-fr.svg" alt="Hôte VirtualBox faisant tourner deux machines virtuelles Ubuntu sur un réseau privé hôte : Apache et PHP sur l'une, MySQL et une base de test sur l'autre" width="1600" height="1000" loading="lazy">
           <figcaption>L'environnement de test : deux machines virtuelles Ubuntu dans Oracle VirtualBox.</figcaption>
         </figure>
         <p>Dossier de conception et schémas : <a href="https://github.com/IlanGav/coworking-network-design">github.com/IlanGav/coworking-network-design</a></p>
@@ -117,7 +117,26 @@
 
       <section data-reveal="bottom">
         <h2>Ma contribution</h2>
-        <p>Nous avons conçu l'architecture et rédigé le dossier de conception ensemble, puis installé et testé les machines virtuelles.</p>
+        <p>Équipe de quatre étudiants. Nous avons rédigé le dossier de conception ensemble ; j'ai réalisé le schéma réseau. Nous avons ensuite installé et testé les machines virtuelles ; je les ai reliées sur un réseau privé hôte pour qu'elles communiquent.</p>
+      </section>
+
+      <section data-reveal="bottom" id="trace-network">
+        <h2>Trace : relier les serveurs sur un réseau privé</h2>
+        <ul>
+          <li><strong>Problème</strong> : chaque VM n'avait que l'interface NAT par défaut de VirtualBox : elle accédait à Internet mais pas aux autres VM, donc le serveur web ne pouvait pas interroger la base.</li>
+          <li><strong>Réalisation</strong> : j'ai ajouté à chaque VM une deuxième interface sur un réseau privé hôte, en gardant le NAT pour l'accès à Internet. Le serveur web (192.168.56.101) a alors pu interroger MySQL sur la VM de base de données (192.168.56.102).</li>
+          <li><strong>Preuve</strong> : Wireshark sur mon PC montre la demande de la page et la réponse du serveur ; tcpdump sur le serveur web montre la requête SQL et la ligne renvoyée.</li>
+          <li><strong>Limite et recul</strong> : seule la zone serveurs a été testée ; les sous-réseaux et le pare-feu sont restés sur le papier. La requête circule en clair, et la page se connecte à MySQL en root, avec le mot de passe dans le fichier PHP. En entreprise, j'utiliserais un compte en lecture seule, je rangerais le mot de passe hors du dossier web et je chiffrerais la connexion à la base, comme avec TLS dans Cerelios.</li>
+        </ul>
+        <figure>
+          <img src="../../assets/img/coworking-wireshark-http.png" alt="Capture Wireshark sur le réseau privé hôte : mon PC (192.168.56.1) demande /index.php au serveur web (192.168.56.101), qui répond 200 OK." width="856" height="85" loading="lazy">
+          <figcaption>Wireshark sur mon PC : la demande de la page et la réponse du serveur web.</figcaption>
+        </figure>
+        <figure>
+          <img src="../../assets/img/coworking-tcpdump-mysql.png" alt="Sortie de tcpdump sur le serveur web : la requête SELECT * FROM customer envoyée à 192.168.56.102 sur le port 3306, puis la réponse contenant la ligne 101 James, lisibles toutes les deux." width="1189" height="242" loading="lazy">
+          <figcaption>tcpdump sur le serveur web : la requête SQL et son résultat sont lisibles.</figcaption>
+        </figure>
+        <p><strong>Compétences mobilisées</strong> : réseau sous VirtualBox (NAT, réseau privé hôte) · serveurs Linux (Apache, PHP, MySQL) · analyse de trafic avec Wireshark et tcpdump · repérage des faiblesses d'une configuration.</p>
       </section>
 
       <section data-reveal="bottom">

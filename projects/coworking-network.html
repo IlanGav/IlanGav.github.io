@@ -107,9 +107,9 @@
 
       <section data-reveal="bottom">
         <h2>Implementation</h2>
-        <p>We then built a reduced version of the server zone with VirtualBox: Ubuntu virtual machines on a private network, one running Apache with PHP and one running MySQL with the space's equipment database. Each service was tested from another machine.</p>
+        <p>We then built a reduced version of the server zone with VirtualBox: Ubuntu virtual machines on a host-only network, one running Apache with PHP and one running MySQL with a test database. Each service was tested from another machine.</p>
         <figure>
-          <img src="../assets/img/coworking-vms.svg" alt="VirtualBox host running two Ubuntu virtual machines on a private network: Apache and PHP on one, MySQL with the equipment database on the other" width="1600" height="1000" loading="lazy">
+          <img src="../assets/img/coworking-vms.svg" alt="VirtualBox host running two Ubuntu virtual machines on a host-only network: Apache and PHP on one, MySQL with a test database on the other" width="1600" height="1000" loading="lazy">
           <figcaption>The test environment: two Ubuntu virtual machines in Oracle VirtualBox.</figcaption>
         </figure>
         <p>Design document and diagrams: <a href="https://github.com/IlanGav/coworking-network-design">github.com/IlanGav/coworking-network-design</a></p>
@@ -117,7 +117,26 @@
 
       <section data-reveal="bottom">
         <h2>My contribution</h2>
-        <p>We designed the architecture and wrote the design document together, then set up and tested the virtual machines.</p>
+        <p>Team of four students. We wrote the design document together; I drew the network diagram. We then set up and tested the virtual machines; I connected them on a host-only network so they could reach each other.</p>
+      </section>
+
+      <section data-reveal="bottom" id="trace-network">
+        <h2>Trace: connecting the servers on a private network</h2>
+        <ul>
+          <li><strong>Problem</strong>: each VM only had VirtualBox's default NAT adapter: it reached the internet but not the other VMs, so the web server could not query the database.</li>
+          <li><strong>What I did</strong>: I added a second adapter on a host-only network to each VM and kept NAT for internet access. The web server (192.168.56.101) then queried MySQL on the database VM (192.168.56.102).</li>
+          <li><strong>Proof</strong>: Wireshark on my PC shows the page request and the server's answer; tcpdump on the web server shows the SQL query and the row it returns.</li>
+          <li><strong>Limits and lessons</strong>: only the server zone was tested; the subnets and the firewall stayed on paper. The query travels in plain text, and the page connects as MySQL root with the password in the PHP file. In a company, I would use a read-only account, store the password outside the web folder and encrypt the database link, as I did with TLS in Cerelios.</li>
+        </ul>
+        <figure>
+          <img src="../assets/img/coworking-wireshark-http.png" alt="Wireshark capture on the host-only network: my PC (192.168.56.1) requests /index.php from the web server (192.168.56.101), which answers 200 OK." width="856" height="85" loading="lazy">
+          <figcaption>Wireshark on my PC: the page request and the web server's answer.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/coworking-tcpdump-mysql.png" alt="tcpdump output on the web server: the query SELECT * FROM customer sent to 192.168.56.102 on port 3306, then the answer containing the row 101 James, both readable." width="1189" height="242" loading="lazy">
+          <figcaption>tcpdump on the web server: the SQL query and its result are readable.</figcaption>
+        </figure>
+        <p><strong>Skills used</strong>: VirtualBox networking (NAT, host-only) · Linux servers (Apache, PHP, MySQL) · traffic analysis with Wireshark and tcpdump · spotting weaknesses in a configuration.</p>
       </section>
 
       <section data-reveal="bottom">
